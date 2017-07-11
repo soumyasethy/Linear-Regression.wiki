@@ -32,19 +32,19 @@ Both variable must be Numeric & Continuous
 #Reading CSV File 
 ````library(readr)
 cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")````    
-#View imported Data
+#Analysing/View imported Data
 ````View(cars)#Which will display all of the imported data.
 data(cars)#Which will display all of the imported data.
 Head(cars)#It will display Top 6 rows Data.
 Tail(cars)#It will display Last 6 rows Data.````
 #Checking Number of Rows
-nrow(cars)
+````nrow(cars)````
 #Checking Number of Columns
-ncol(cars)
+````ncol(cars)````
 #Checking Column Names
-names(cars)
+````names(cars)````
 #Checking Summary(Mean, Mode, Median)
-summary(cars)
+````summary(cars)````
 #Check missing values
 is.na(cars)
 is.na(cars$speed)
@@ -67,7 +67,7 @@ abline(fit)
 #Ploting Multiple graph
 par(mfrow=c(2,2))
 plot((fit))
-````
+
 
 
 
