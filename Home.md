@@ -28,7 +28,8 @@ The variable Y is dependent on independent variable x.
 Both variable must be Numeric & Continuous  
 **We use # for commenting code.**
 
-````#############Applying Simple linear regression model###########  
+````  
+#############Applying Simple linear regression model###########  
 
 #Reading CSV File 
 library(readr)
