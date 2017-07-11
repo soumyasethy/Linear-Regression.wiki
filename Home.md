@@ -33,64 +33,115 @@ Both variable must be Numeric & Continuous
 > rm(list = ls()) 
 > #Reading CSV File 
 > library(readr)
-> cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")
+> cars <- read_csv("~/Desktop/Data Science/cars.csv")
 Parsed with column specification:
 cols(
-  manufact = col_character(),
-  model = col_character(),
-  sales = col_double(),
-  resale = col_double(),
-  type = col_integer(),
-  price = col_double(),
-  engine_s = col_double(),
-  horsepow = col_integer(),
-  wheelbas = col_double(),
-  width = col_double(),
-  length = col_double(),
-  curb_wgt = col_double(),
-  fuel_cap = col_double(),
-  mpg = col_double()
+  X1 = col_integer(),
+  speed = col_integer(),
+  dist = col_integer()
 )
+Warning message:
+Missing column names filled in: 'X1' [1] 
 > #View imported Data
 > #View(cars)
 > #data(cars)
 > head(cars)
-# A tibble: 6 <U+00D7> 14
-  manufact   model  sales resale  type price engine_s horsepow wheelbas width length
-     <chr>   <chr>  <dbl>  <dbl> <int> <dbl>    <dbl>    <int>    <dbl> <dbl>  <dbl>
-1    Acura Integra 16.919 16.360     0 21.50      1.8      140    101.2  67.3  172.4
-2    Acura      TL 39.384 19.875     0 28.40      3.2      225    108.1  70.3  192.9
-3    Acura      CL 14.114 18.225     0    NA      3.2      225    106.9  70.6  192.0
-4    Acura      RL  8.588 29.725     0 42.00      3.5      210    114.6  71.4  196.6
-5     Audi      A4 20.397 22.255     0 23.99      1.8      150    102.6  68.2  178.0
-6     Audi      A6 18.780 23.555     0 33.95      2.8      200    108.7  76.1  192.0
-# ... with 3 more variables: curb_wgt <dbl>, fuel_cap <dbl>, mpg <dbl>
+# A tibble: 6 <U+00D7> 3
+     X1 speed  dist
+  <int> <int> <int>
+1     1     4     2
+2     2     4    10
+3     3     7     4
+4     4     7    22
+5     5     8    16
+6     6     9    10
 > tail(cars)
-# A tibble: 6 <U+00D7> 14
-  manufact model  sales resale  type price engine_s horsepow wheelbas width length curb_wgt
-     <chr> <chr>  <dbl>  <dbl> <int> <dbl>    <dbl>    <int>    <dbl> <dbl>  <dbl>    <dbl>
-1    Volvo   S40 16.957     NA     0  23.4      1.9      160    100.5  67.6  176.6    2.998
-2    Volvo   V40  3.545     NA     0  24.4      1.9      160    100.5  67.6  176.6    3.042
-3    Volvo   S70 15.245     NA     0  27.5      2.4      168    104.9  69.3  185.9    3.208
-4    Volvo   V70 17.531     NA     0  28.8      2.4      168    104.9  69.3  186.2    3.259
-5    Volvo   C70  3.493     NA     0  45.5      2.3      236    104.9  71.5  185.7    3.601
-6    Volvo   S80 18.969     NA     0  36.0      2.9      201    109.9  72.1  189.8    3.600
-# ... with 2 more variables: fuel_cap <dbl>, mpg <dbl>
+# A tibble: 6 <U+00D7> 3
+     X1 speed  dist
+  <int> <int> <int>
+1    45    23    54
+2    46    24    70
+3    47    24    92
+4    48    24    93
+5    49    24   120
+6    50    25    85
 > #Checking Number of Rows
 > nrow(cars)
-[1] 157
+[1] 50
 > #Checking Number of Columns
 > ncol(cars)
-[1] 14
+[1] 3
 > #Checking Column Names
 > names(cars)
- [1] "manufact" "model"    "sales"    "resale"   "type"     "price"    "engine_s" "horsepow"
- [9] "wheelbas" "width"    "length"   "curb_wgt" "fuel_cap" "mpg"
+[1] "X1"    "speed" "dist" 
+> # Renaming the column name
+> #Colnames(cars)[colnames(cars)== "speed"] <- "speed"
+> #names(cars)
+> #Checking Summary(Mean, Mode, Median)
+> summary(cars)
+       X1            speed           dist       
+ Min.   : 1.00   Min.   : 4.0   Min.   :  2.00  
+ 1st Qu.:13.25   1st Qu.:12.0   1st Qu.: 26.00  
+ Median :25.50   Median :15.0   Median : 36.00  
+ Mean   :25.50   Mean   :15.4   Mean   : 42.98  
+ 3rd Qu.:37.75   3rd Qu.:19.0   3rd Qu.: 56.00  
+ Max.   :50.00   Max.   :25.0   Max.   :120.00  
+> #Check missing values
+> #is.na(cars)
+> #is.na(cars$speed)
+> #is.na(cars$dist)
+> na.omit(cars)
+# A tibble: 50 <U+00D7> 3
+      X1 speed  dist
+   <int> <int> <int>
+1      1     4     2
+2      2     4    10
+3      3     7     4
+4      4     7    22
+5      5     8    16
+6      6     9    10
+7      7    10    18
+8      8    10    26
+9      9    10    34
+10    10    11    17
+# ... with 40 more rows
+> #Check linear trend by ploting graph
+> plot(cars$speed)
+> plot(cars$dist,col="red")
+> #Check outliers by ploting Box Plot Graph
+> boxplot(cars$speed)
+> boxplot(cars$dist)
+> boxplot(cars,col=3)  
+> 
+> #Applying Linear Regression Model
+> fit<-lm(speed~dist,cars)
+> 
+> #Checking Summary after applying Linear Regression to the Model
+> summary(fit)
+
+Call:
+lm(formula = speed ~ dist, data = cars)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-7.5293 -2.1550  0.3615  2.4377  6.4179 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  8.28391    0.87438   9.474 1.44e-12 ***
+dist         0.16557    0.01749   9.464 1.49e-12 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.156 on 48 degrees of freedom
+Multiple R-squared:  0.6511,	Adjusted R-squared:  0.6438 
+F-statistic: 89.57 on 1 and 48 DF,  p-value: 1.49e-12
+
+> abline(fit)
+> #Ploting Multiple graph
+> par(mfrow=c(2,2))
+> plot((fit))
 ````
-
-
-
-
 
 
 
