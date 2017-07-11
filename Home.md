@@ -27,17 +27,16 @@ So here,
 The variable Y is dependent on independent variable x.  
 Both variable must be Numeric & Continuous  
 
-#############Simple linear regression model###########
+#############Applying Simple linear regression model###########  
 
-````#Reading CSV File 
-library(readr)
-cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")````  
-
+#Reading CSV File 
+````library(readr)
+cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")````    
 #View imported Data
-View(cars)#Which will display all of the imported data.
+````View(cars)#Which will display all of the imported data.
 data(cars)#Which will display all of the imported data.
 Head(cars)#It will display Top 6 rows Data.
-Tail(cars)#It will display Last 6 rows Data.
+Tail(cars)#It will display Last 6 rows Data.````
 #Checking Number of Rows
 nrow(cars)
 #Checking Number of Columns
