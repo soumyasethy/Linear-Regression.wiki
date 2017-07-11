@@ -142,6 +142,7 @@ F-statistic: 89.57 on 1 and 48 DF,  p-value: 1.49e-12
 > par(mfrow=c(2,2))
 > plot((fit))
 ````
+![Simple Linear Regression Out put](https://github.com/soumyasethy/Linear-Regression/blob/master/Screen%20Shot%202017-07-11%20at%207.17.09%20PM.png)
 
 
 
