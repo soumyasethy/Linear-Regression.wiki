@@ -1,4 +1,4 @@
-# # Welcome to the Simple Linear-Regression wiki!
+## Welcome to the Simple Linear-Regression wiki!
 
 
 Simple Linear Regression Model is also called as Linear Regression Model or Regression or LM Model or Linear Model.  
