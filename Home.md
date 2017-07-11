@@ -14,7 +14,8 @@ Note:
 In SLR the model can have only one dependent variable and one independent variable.
 
 ### ### SLR can be defined as,
-********Y = α + β(x)********
+********Y = α + β(x)********  
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Linear_regression.svg/400px-Linear_regression.svg.png)
 
 Where ,  
 Y -> Dependent Variable  
