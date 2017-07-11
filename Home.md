@@ -26,34 +26,35 @@ x -> Independent Variable
 So here,  
 The variable Y is dependent on independent variable x.  
 Both variable must be Numeric & Continuous  
+**We use # for commenting code.**
 
-#############Applying Simple linear regression model###########  
+````#############Applying Simple linear regression model###########  
 
 #Reading CSV File 
-````library(readr)
-cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")````    
+library(readr)
+cars <- read_csv("~/Desktop/Data Science/LR_car_sales.csv")   
 #Analysing/View imported Data
-````View(cars)#Which will display all of the imported data.
+View(cars)#Which will display all of the imported data.
 data(cars)#Which will display all of the imported data.
 Head(cars)#It will display Top 6 rows Data.
-Tail(cars)#It will display Last 6 rows Data.````
+Tail(cars)#It will display Last 6 rows Data.
 #Checking Number of Rows
-````nrow(cars)````
+nrow(cars)
 #Checking Number of Columns
-````ncol(cars)````
+ncol(cars)
 #Checking Column Names
-````names(cars)````
+names(cars)
 #Checking Summary(Mean, Mode, Median)
-````summary(cars)````
+summary(cars)
 #Check missing values
 is.na(cars)
 is.na(cars$speed)
 is.na(cars$dist)
-#Check linear trend by ploting graph
+#Check linear trend by plotting graph
 plot(cars$speed)
 plot(cars$dist,col="red")
 plot(cars$dist,cars$speed,col=5)
-#Check outliers by ploting Box Plot Graph
+#Check outliers by plotting Boxplot Graph
 boxplot(cars$speed)
 boxplot(cars$dist)
 boxplot(cars,col=3)  
@@ -67,7 +68,7 @@ abline(fit)
 #Ploting Multiple graph
 par(mfrow=c(2,2))
 plot((fit))
-
+````
 
 
 
